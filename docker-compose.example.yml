@@ -1,0 +1,21 @@
+services:
+  uptime-kuma:
+    image: dgcosenza/uptime-kuma:latest
+    container_name: uptime-kuma
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_RAW
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:3001:3001"
+    environment:
+      TZ: "Etc/UTC"
+      UPTIME_KUMA_PORT: "3001"
+    volumes:
+      - uptime_kuma_data:/app/data
+
+volumes:
+  uptime_kuma_data:
