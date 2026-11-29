@@ -47,8 +47,12 @@ A hardened, rootless **Uptime Kuma** self-hosted monitoring server built from of
 | Uptime Kuma | `2.5.12` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
+| Uncompressed size (per arch) | `amd64: 137.7 MB, arm64: 443.7 MB` |
+| Last verified build (UTC) | `2026-11-29` |
+| Published multi-arch digest | `dgcosenza/uptime-kuma@sha256:d5433a3f6faa5f8f25660f385f047bbe0f96eadfe06bbb449d9f410bd41585c7` |
+| GHCR mirror | `ghcr.io/dgcosenza/uptime-kuma@sha256:d5433a3f6faa5f8f25660f385f047bbe0f96eadfe06bbb449d9f410bd41585c7` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
 <!-- versions:end -->
 
 ## Supported Tags
