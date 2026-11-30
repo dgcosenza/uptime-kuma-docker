@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/uptime-kuma-docker?logo=github)](https://github.com/dgcosenza/uptime-kuma-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/uptime-kuma?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/uptime-kuma)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/uptime-kuma/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/uptime-kuma)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/uptime-kuma-docker/pkgs/container/uptime-kuma)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/uptime-kuma-docker/pkgs/container/uptime-kuma)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/uptime-kuma-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-MIT-green?logo=opensourceinitiative&logoColor=white)](https://github.com/louislam/uptime-kuma/blob/master/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/uptime-kuma-docker?logo=github)](https://github.com/dgcosenza/uptime-kuma-docker/issues)
@@ -33,6 +33,7 @@ A hardened, rootless **Uptime Kuma** self-hosted monitoring server built from of
 
 - **Docker Hub:** [`dgcosenza/uptime-kuma`](https://hub.docker.com/r/dgcosenza/uptime-kuma)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/uptime-kuma`](https://github.com/dgcosenza/uptime-kuma-docker/pkgs/container/uptime-kuma) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/uptime-kuma`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/uptime-kuma-docker`](https://github.com/dgcosenza/uptime-kuma-docker)
 
 ## Overview
@@ -51,6 +52,7 @@ A hardened, rootless **Uptime Kuma** self-hosted monitoring server built from of
 | Last verified build (UTC) | `2026-11-30` |
 | Published multi-arch digest | `dgcosenza/uptime-kuma@sha256:d5378c7a62462e13192cff41563d97d397606df51d539bd917fcc1da776230d2` |
 | GHCR mirror | `ghcr.io/dgcosenza/uptime-kuma@sha256:d5378c7a62462e13192cff41563d97d397606df51d539bd917fcc1da776230d2` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/uptime-kuma@sha256:d5378c7a62462e13192cff41563d97d397606df51d539bd917fcc1da776230d2` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
 <!-- versions:end -->
@@ -165,7 +167,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/uptime-kuma:local
 
 ## Update Policy
 
-[`.github/workflows/daily.yml`](https://github.com/dgcosenza/uptime-kuma-docker/blob/main/.github/workflows/daily.yml) runs daily at **38 5 UTC** with `--no-cache`: refreshes the `debian:13.8-slim` digest and OS security patches, runs smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`, publishes identical Cosign-signed SLSA L3 digests to Docker Hub and GHCR (plus optional Quay.io, GitLab, Codeberg, and Amazon ECR Public mirrors when configured), creates a signed GitHub Release, syncs docs & Docker Hub overview, and manages a single `ci-failure` issue.
+[`.github/workflows/daily.yml`](https://github.com/dgcosenza/uptime-kuma-docker/blob/main/.github/workflows/daily.yml) runs daily at **38 5 UTC** with `--no-cache`: refreshes the `debian:13.8-slim` digest and OS security patches, runs smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`, publishes identical Cosign-signed SLSA L3 digests to Docker Hub, GHCR, and GitLab Container Registry, creates a signed GitHub Release, syncs docs & Docker Hub overview, and manages a single `ci-failure` issue.
 
 ## Design Decisions
 
