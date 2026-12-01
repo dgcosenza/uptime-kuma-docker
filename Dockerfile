@@ -42,6 +42,7 @@ RUN apt-get update \
         "@grpc/grpc-js": "^1.14.5", \
         "@tootallnate/once": "^3.0.1", \
         "axios": "^0.34.0", \
+        "engine.io": "^6.6.12", \
         "fast-xml-parser": "^5.12.0", \
         "glob": "^14.0.2", \
         "jsonata": "^2.2.1", \
