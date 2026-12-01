@@ -33,7 +33,7 @@ A hardened, rootless **Uptime Kuma** self-hosted monitoring server built from of
 
 - **Docker Hub:** [`dgcosenza/uptime-kuma`](https://hub.docker.com/r/dgcosenza/uptime-kuma)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/uptime-kuma`](https://github.com/dgcosenza/uptime-kuma-docker/pkgs/container/uptime-kuma) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/uptime-kuma`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/uptime-kuma`](https://gitlab.com/dgcosenza/containers/container_registry/13089846) (identical signed digest)
 - **Source Repository:** [`dgcosenza/uptime-kuma-docker`](https://github.com/dgcosenza/uptime-kuma-docker)
 
 ## Overview
@@ -58,6 +58,8 @@ A hardened, rootless **Uptime Kuma** self-hosted monitoring server built from of
 <!-- versions:end -->
 
 ## Supported Tags
+
+Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/uptime-kuma`), **GHCR** (`ghcr.io/dgcosenza/uptime-kuma`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/uptime-kuma`).
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -149,6 +151,8 @@ cosign verify \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   ghcr.io/dgcosenza/uptime-kuma:latest
 
+# Identical signed digests are also verifiable on Docker Hub (dgcosenza/uptime-kuma:latest) and GitLab (registry.gitlab.com/dgcosenza/containers/uptime-kuma:latest)
+
 gh attestation verify oci://ghcr.io/dgcosenza/uptime-kuma:latest --owner dgcosenza
 ```
 
@@ -167,7 +171,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/uptime-kuma:local
 
 ## Update Policy
 
-[`.github/workflows/daily.yml`](https://github.com/dgcosenza/uptime-kuma-docker/blob/main/.github/workflows/daily.yml) runs daily at **38 5 UTC** with `--no-cache`: refreshes the `debian:13.8-slim` digest and OS security patches, runs smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`, publishes identical Cosign-signed SLSA L3 digests to Docker Hub, GHCR, and GitLab Container Registry, creates a signed GitHub Release, syncs docs & Docker Hub overview, and manages a single `ci-failure` issue.
+[`.github/workflows/daily.yml`](https://github.com/dgcosenza/uptime-kuma-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:38 UTC** with `--no-cache`: refreshes the `debian:13.8-slim` digest and OS security patches, runs smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`, publishes identical Cosign-signed SLSA L3 digests to Docker Hub, GHCR, and GitLab Container Registry, creates a signed GitHub Release, syncs docs & Docker Hub overview, and manages a single `ci-failure` issue.
 
 ## Design Decisions
 
