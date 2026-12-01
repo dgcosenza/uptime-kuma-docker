@@ -26,7 +26,8 @@ RUN apt-get update \
         | tar -xz -C /app --strip-components=1 \
     && curl -fsSL "https://github.com/louislam/uptime-kuma/releases/download/${UPTIME_KUMA_VERSION}/dist.tar.gz" \
         | tar -xz -C /app \
-    && rm -f /app/package-lock.json /app/.npmrc \
+    && rm -f /app/package-lock.json \
+    && if [ -f /app/.npmrc ]; then sed -i '/^min-release-age=/d' /app/.npmrc; fi \
     && jq ' \
       .dependencies["@grpc/grpc-js"] = "^1.14.5" | \
       .dependencies["axios"] = "^0.34.0" | \
