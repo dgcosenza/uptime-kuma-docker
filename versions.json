@@ -3,30 +3,30 @@
   "upstream_name": "louislam/uptime-kuma",
   "upstream_license": "MIT",
   "packaging_license": "MIT",
-  "upstream_version": "2.5.12",
+  "upstream_version": "2.5.13",
   "upstream_commit": "",
-  "changelog_version": "2.5.12",
+  "changelog_version": "2.5.13",
   "architectures": [
     "linux/amd64",
     "linux/arm64"
   ],
   "sizes_mb": {
-    "amd64": "137.7",
-    "arm64": "443.7"
+    "amd64": "138.1",
+    "arm64": "445.0"
   },
   "signed": true,
   "slsa_provenance": true,
   "components": {
-    "Uptime Kuma": "2.5.12",
+    "Uptime Kuma": "2.5.13",
     "Base OS": "Debian 13.8 (trixie-slim)"
   },
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
   "debian_version": "13.8",
-  "build_date": "2026-11-30",
-  "built_at_utc": "2026-11-30T17:21:52Z",
-  "image_digest": "dgcosenza/uptime-kuma@sha256:d5378c7a62462e13192cff41563d97d397606df51d539bd917fcc1da776230d2",
-  "ghcr_digest": "ghcr.io/dgcosenza/uptime-kuma@sha256:d5378c7a62462e13192cff41563d97d397606df51d539bd917fcc1da776230d2",
+  "build_date": "2026-12-01",
+  "built_at_utc": "2026-12-01T21:47:54Z",
+  "image_digest": "dgcosenza/uptime-kuma@sha256:e79df1efea7de2fc8443120dea617b0e5020fa28f3219bfb705ef847b6e47204",
+  "ghcr_digest": "ghcr.io/dgcosenza/uptime-kuma@sha256:e79df1efea7de2fc8443120dea617b0e5020fa28f3219bfb705ef847b6e47204",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",
