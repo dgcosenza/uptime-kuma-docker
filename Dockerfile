@@ -2,7 +2,7 @@
 
 ARG NODE_BASE=node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
 ARG DEBIAN_BASE=debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
-ARG UPTIME_KUMA_VERSION=2.5.12
+ARG UPTIME_KUMA_VERSION=2.5.13
 
 FROM ${NODE_BASE} AS builder
 
@@ -26,7 +26,7 @@ RUN apt-get update \
         | tar -xz -C /app --strip-components=1 \
     && curl -fsSL "https://github.com/louislam/uptime-kuma/releases/download/${UPTIME_KUMA_VERSION}/dist.tar.gz" \
         | tar -xz -C /app \
-    && rm -f /app/package-lock.json \
+    && rm -f /app/package-lock.json /app/.npmrc \
     && jq ' \
       .dependencies["@grpc/grpc-js"] = "^1.14.5" | \
       .dependencies["axios"] = "^0.34.0" | \
