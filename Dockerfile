@@ -36,8 +36,8 @@ RUN apt-get update \
       .dependencies["nodemailer"] = "^10.1.4" | \
       .dependencies["protobufjs"] = "^7.6.3" | \
       .dependencies["qs"] = "^6.16.1" | \
-      .dependencies["tar"] = "^7.5.21" | \
-      .dependencies["ws"] = "^8.21.0" | \
+      .dependencies["tar"] = "^8.1.0" | \
+      .dependencies["ws"] = "^8.23.1" | \
       .overrides = { \
         "@azure/msal-node": "^7.1.0", \
         "@grpc/grpc-js": "^1.14.5", \
@@ -53,8 +53,8 @@ RUN apt-get update \
         "nodemailer": "^10.1.4", \
         "protobufjs": "^7.6.3", \
         "qs": "^6.16.1", \
-        "tar": "^7.5.21", \
-        "ws": "^8.21.0" \
+        "tar": "^8.1.0", \
+        "ws": "^8.23.1" \
       }' /app/package.json > /app/package.json.tmp \
     && mv /app/package.json.tmp /app/package.json \
     && PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=1 npm install --omit=dev --no-audit --no-fund \
