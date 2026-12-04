@@ -11,8 +11,8 @@
     "linux/arm64"
   ],
   "sizes_mb": {
-    "amd64": "138.5",
-    "arm64": "446.4"
+    "amd64": "141.5",
+    "arm64": "454.5"
   },
   "signed": true,
   "slsa_provenance": true,
@@ -23,10 +23,10 @@
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
   "debian_version": "13.8",
-  "build_date": "2026-12-03",
-  "built_at_utc": "2026-12-03T12:31:40Z",
-  "image_digest": "dgcosenza/uptime-kuma@sha256:157a13555bca2044b3ae0d3b16842d535c63e70d114156670b9d10e848ed768f",
-  "ghcr_digest": "ghcr.io/dgcosenza/uptime-kuma@sha256:157a13555bca2044b3ae0d3b16842d535c63e70d114156670b9d10e848ed768f",
+  "build_date": "2026-12-04",
+  "built_at_utc": "2026-12-04T06:16:39Z",
+  "image_digest": "dgcosenza/uptime-kuma@sha256:5b9bc1c84b6cb7a29b8687b0870bfb6d5a8dd61defaf203221b3e93ca48fc590",
+  "ghcr_digest": "ghcr.io/dgcosenza/uptime-kuma@sha256:5b9bc1c84b6cb7a29b8687b0870bfb6d5a8dd61defaf203221b3e93ca48fc590",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",
