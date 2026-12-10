@@ -63,26 +63,9 @@ RUN apt-get update \
     && PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=1 npm install --omit=dev --no-audit --no-fund --ignore-scripts \
     && rm -rf /app/.git /app/.github /app/docker /app/test /root/.npm
 
-FROM ${DEBIAN_BASE} AS runtime
+FROM ${DEBIAN_BASE} AS runtime-root
 
-ARG UPTIME_KUMA_VERSION
-ARG BUILD_DATE=unknown
-ARG IMAGE_REVISION=""
-ARG IMAGE_SOURCE="https://github.com/dgcosenza/uptime-kuma-docker"
 ARG DEBIAN_FRONTEND=noninteractive
-
-LABEL org.opencontainers.image.title="Uptime Kuma Self-Hosted Monitoring (Debian 13)" \
-      org.opencontainers.image.description="Hardened, rootless multi-arch Uptime Kuma monitoring server on Debian 13 (trixie-slim) + Node 24 LTS with 0 fixable CVEs, maintained by Daniel G. Cosenza from FNX Labs." \
-      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/uptime-kuma" \
-      org.opencontainers.image.source="${IMAGE_SOURCE}" \
-      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
-      org.opencontainers.image.version="${UPTIME_KUMA_VERSION}" \
-      org.opencontainers.image.revision="${IMAGE_REVISION}" \
-      org.opencontainers.image.created="${BUILD_DATE}" \
-      org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
-      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
-      io.github.dgcosenza.uptime-kuma.upstream_version="${UPTIME_KUMA_VERSION}"
 
 RUN apt-get update \
     && apt-get -y upgrade \
@@ -108,6 +91,19 @@ COPY --from=builder --chown=1000:1000 /app /app
 COPY --chmod=0755 scripts/entrypoint.sh /usr/local/bin/uptime-kuma-entrypoint
 COPY --chmod=0755 scripts/healthcheck.sh /usr/local/bin/uptime-kuma-healthcheck
 
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG UPTIME_KUMA_VERSION
+ARG BUILD_DATE=unknown
+ARG IMAGE_REVISION=""
+ARG IMAGE_SOURCE="https://github.com/dgcosenza/uptime-kuma-docker"
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
 ENV TZ=Etc/UTC \
     NODE_ENV=production \
     UPTIME_KUMA_IS_CONTAINER=1 \
@@ -125,3 +121,16 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=45s --retries=3 \
     CMD ["/usr/local/bin/uptime-kuma-healthcheck"]
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/uptime-kuma-entrypoint"]
+
+LABEL org.opencontainers.image.title="Uptime Kuma Self-Hosted Monitoring (Debian 13)" \
+      org.opencontainers.image.description="Hardened, rootless multi-arch Uptime Kuma monitoring server on Debian 13 (trixie-slim) + Node 24 LTS with 0 fixable CVEs, maintained by Daniel G. Cosenza from FNX Labs." \
+      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/uptime-kuma" \
+      org.opencontainers.image.source="${IMAGE_SOURCE}" \
+      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
+      org.opencontainers.image.version="${UPTIME_KUMA_VERSION}" \
+      org.opencontainers.image.revision="${IMAGE_REVISION}" \
+      org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
+      io.github.dgcosenza.uptime-kuma.upstream_version="${UPTIME_KUMA_VERSION}"
