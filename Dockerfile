@@ -32,6 +32,7 @@ RUN apt-get update \
       .dependencies["@grpc/grpc-js"] = "^1.14.5" | \
       .dependencies["axios"] = "^0.34.0" | \
       .dependencies["jsonata"] = "^2.2.1" | \
+      .dependencies["mongodb"] = "^7.8.0" | \
       .dependencies["mysql2"] = "^3.23.1" | \
       .dependencies["nodemailer"] = "^10.1.4" | \
       .dependencies["protobufjs"] = "^7.6.3" | \
@@ -43,13 +44,15 @@ RUN apt-get update \
         "@grpc/grpc-js": "^1.14.5", \
         "@tootallnate/once": "^3.0.1", \
         "axios": "^0.34.0", \
+        "css-what": "^8.1.0", \
         "engine.io": "^6.6.12", \
         "fast-xml-parser": "^5.12.0", \
         "glob": "^14.0.2", \
         "jsonata": "^2.2.1", \
         "lodash": "^4.18.1", \
         "minimatch": "^11.0.1", \
-        "mysql2": "^3.23.1", \
+        "mongodb": "^7.8.0", \
+        "mysql2": "^3.23.1", \ \
         "nodemailer": "^10.1.4", \
         "protobufjs": "^7.6.3", \
         "qs": "^6.16.1", \
