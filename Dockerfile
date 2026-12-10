@@ -52,7 +52,7 @@ RUN apt-get update \
         "lodash": "^4.18.1", \
         "minimatch": "^11.0.1", \
         "mongodb": "^7.8.0", \
-        "mysql2": "^3.23.1", \ \
+        "mysql2": "^3.23.1", \
         "nodemailer": "^10.1.4", \
         "protobufjs": "^7.6.3", \
         "qs": "^6.16.1", \
