@@ -23,7 +23,7 @@ if [ "$(docker inspect -f '{{.State.Health.Status}}' "$CTR")" != "healthy" ]; th
 fi
 
 [ "$(docker exec "$CTR" id -u)" = "1000" ]
-docker exec "$CTR" curl -fsSL http://127.0.0.1:3001/ | grep -qi "Uptime Kuma"
+docker exec "$CTR" curl -fsSL http://127.0.0.1:3001/ | grep -i "Uptime Kuma" >/dev/null
 
 if docker exec -e UPTIME_KUMA_PORT=59999 "$CTR" /usr/local/bin/uptime-kuma-healthcheck; then
   echo "ERROR: healthcheck passed on closed port!" >&2
