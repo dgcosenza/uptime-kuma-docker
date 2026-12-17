@@ -33,10 +33,12 @@ RUN apt-get update \
       .dependencies["axios"] = "^0.34.0" | \
       .dependencies["jsonata"] = "^2.2.1" | \
       .dependencies["mongodb"] = "^7.8.0" | \
+      .dependencies["mssql"] = "^12.8.9" | \
       .dependencies["mysql2"] = "^3.23.1" | \
       .dependencies["nodemailer"] = "^10.1.4" | \
       .dependencies["protobufjs"] = "^7.6.3" | \
       .dependencies["qs"] = "^6.16.1" | \
+      .dependencies["semver"] = "^7.8.6" | \
       .dependencies["tar"] = "^7.5.21" | \
       .dependencies["ws"] = "^8.23.1" | \
       .overrides = { \
@@ -52,11 +54,14 @@ RUN apt-get update \
         "lodash": "^4.18.1", \
         "minimatch": "^11.0.1", \
         "mongodb": "^7.8.0", \
+        "mssql": "^12.8.9", \
         "mysql2": "^3.23.1", \
         "nodemailer": "^10.1.4", \
         "protobufjs": "^7.6.3", \
         "qs": "^6.16.1", \
+        "semver": "^7.8.6", \
         "tar": "^7.5.21", \
+        "tedious": "^20.4.1", \
         "ws": "^8.23.1" \
       }' /app/package.json > /app/package.json.tmp \
     && mv /app/package.json.tmp /app/package.json \
