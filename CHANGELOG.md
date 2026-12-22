@@ -10,11 +10,9 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 ### Automated Daily Build
 - Verified components: Uptime Kuma `2.5.13`, Base OS `Debian 13.8 (trixie-slim)`.
 - Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
-- Upstream changes:
-  - Refreshed debian:trixie-slim base image digest.
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (18 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/uptime-kuma@sha256:cc5bdf3ccd2272b69d4ddf557bed285cb040647693812974c4d2c34e697dda48` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/uptime-kuma@sha256:06ef6241eae24c6b7fb6aafe220cc2024467ed78de94379e5c4ef5e8f2e14f32` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [2.5.13] — 2026-12-20

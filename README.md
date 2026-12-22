@@ -52,14 +52,11 @@ A hardened, rootless **Uptime Kuma** self-hosted monitoring server built from of
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 135.9 MB, arm64: 430.5 MB` |
 | Last verified build (UTC) | `2026-12-21` |
-| Published multi-arch digest | `dgcosenza/uptime-kuma@sha256:cc5bdf3ccd2272b69d4ddf557bed285cb040647693812974c4d2c34e697dda48` |
-| GHCR mirror | `ghcr.io/dgcosenza/uptime-kuma@sha256:cc5bdf3ccd2272b69d4ddf557bed285cb040647693812974c4d2c34e697dda48` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/uptime-kuma@sha256:cc5bdf3ccd2272b69d4ddf557bed285cb040647693812974c4d2c34e697dda48` |
+| Published multi-arch digest | `dgcosenza/uptime-kuma@sha256:06ef6241eae24c6b7fb6aafe220cc2024467ed78de94379e5c4ef5e8f2e14f32` |
+| GHCR mirror | `ghcr.io/dgcosenza/uptime-kuma@sha256:06ef6241eae24c6b7fb6aafe220cc2024467ed78de94379e5c4ef5e8f2e14f32` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/uptime-kuma@sha256:06ef6241eae24c6b7fb6aafe220cc2024467ed78de94379e5c4ef5e8f2e14f32` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (18 upstream-unfixed) |
-
-**Recent upstream changes:**
-- Refreshed debian:trixie-slim base image digest.
 <!-- versions:end -->
 
 ## Supported Tags
