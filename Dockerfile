@@ -47,6 +47,7 @@ RUN apt-get update \
         "@tootallnate/once": "^3.0.1", \
         "axios": "^0.34.0", \
         "css-what": "^8.1.0", \
+        "domutils": "^4.1.0", \
         "engine.io": "^6.6.12", \
         "fast-xml-parser": "^5.12.0", \
         "glob": "^14.0.2", \
@@ -57,6 +58,7 @@ RUN apt-get update \
         "mssql": "^12.8.9", \
         "mysql2": "^3.23.1", \
         "nodemailer": "^10.1.4", \
+        "parse5": "^8.1.1", \
         "protobufjs": "^7.6.3", \
         "qs": "^6.16.1", \
         "semver": "^7.8.6", \
