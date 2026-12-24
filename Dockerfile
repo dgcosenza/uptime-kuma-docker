@@ -30,7 +30,7 @@ RUN apt-get update \
     && if [ -f /app/.npmrc ]; then sed -i '/^min-release-age=/d' /app/.npmrc; fi \
     && jq ' \
       .dependencies["@grpc/grpc-js"] = "^1.14.5" | \
-      .dependencies["axios"] = "^0.34.0" | \
+      .dependencies["axios"] = "^0.36.0" | \
       .dependencies["jsonata"] = "^2.2.1" | \
       .dependencies["mongodb"] = "^7.8.0" | \
       .dependencies["mssql"] = "^12.8.9" | \
@@ -45,7 +45,7 @@ RUN apt-get update \
         "@azure/msal-node": "^7.1.0", \
         "@grpc/grpc-js": "^1.14.5", \
         "@tootallnate/once": "^3.0.1", \
-        "axios": "^0.34.0", \
+        "axios": "^0.36.0", \
         "css-what": "^8.1.0", \
         "domutils": "^4.1.0", \
         "engine.io": "^6.6.12", \
