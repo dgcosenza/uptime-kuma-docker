@@ -5,6 +5,18 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [2.5.14] — 2026-12-31
+
+### Automated Daily Build
+- Verified components: Uptime Kuma `2.5.14`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - Uptime Kuma updated from 2.5.13 to 2.5.14.
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (22 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/uptime-kuma@sha256:8625dd698fa7ae40af7b1f68dc617bf3d06ac3a0124e4077602c2bbc99062a6f` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [2.5.13] — 2026-12-30
 
 ### Automated Daily Build
