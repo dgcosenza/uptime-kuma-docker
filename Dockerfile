@@ -50,7 +50,7 @@ RUN apt-get update \
         "domutils": "^4.1.0", \
         "engine.io": "^6.6.12", \
         "fast-xml-parser": "^5.12.0", \
-        "glob": "^14.0.2", \
+        "glob": "^15.0.5", \
         "jsonata": "^2.2.1", \
         "lodash": "^4.18.1", \
         "minimatch": "^11.0.1", \
