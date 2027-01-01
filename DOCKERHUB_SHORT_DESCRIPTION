@@ -1,1 +1,1 @@
-Hardened rootless Uptime Kuma monitoring server on Debian 13 (multi-arch, 0 fixable CVEs).
+Uptime Kuma uptime monitor, TLS cert tracker & status pages. Rootless Debian 13, 0 fixable CVEs.
