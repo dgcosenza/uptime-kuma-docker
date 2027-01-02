@@ -52,11 +52,11 @@ A hardened, rootless **Uptime Kuma** self-hosted monitoring server built from of
 | Uptime Kuma | `2.5.14` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
-| Uncompressed size (per arch) | `amd64: 135.2 MB, arm64: 427.2 MB` |
-| Last verified build (UTC) | `2027-01-01` |
-| Published multi-arch digest | `dgcosenza/uptime-kuma@sha256:598c334fe5706c63d0ae07635fcf52be52f483df35073afd64256cdd06a59487` |
-| GHCR mirror | `ghcr.io/dgcosenza/uptime-kuma@sha256:598c334fe5706c63d0ae07635fcf52be52f483df35073afd64256cdd06a59487` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/uptime-kuma@sha256:598c334fe5706c63d0ae07635fcf52be52f483df35073afd64256cdd06a59487` |
+| Uncompressed size (per arch) | `amd64: 135.0 MB, arm64: 426.8 MB` |
+| Last verified build (UTC) | `2027-01-02` |
+| Published multi-arch digest | `dgcosenza/uptime-kuma@sha256:2d7230f1ffc72d19f48df67b16a06780d781fe2da5fe00970ffd23c32684d695` |
+| GHCR mirror | `ghcr.io/dgcosenza/uptime-kuma@sha256:2d7230f1ffc72d19f48df67b16a06780d781fe2da5fe00970ffd23c32684d695` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/uptime-kuma@sha256:2d7230f1ffc72d19f48df67b16a06780d781fe2da5fe00970ffd23c32684d695` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (22 upstream-unfixed) |
 <!-- versions:end -->
